@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand — sampled from the Griha logo */
+  --color-brand: #243F99;        /* logo blue */
+  --color-brand-light: #5B77D1;  /* tint of logo blue (accents on dark) */
+  --color-accent: #DF7E31;       /* logo orange */
+  --color-accent-light: #F29A55; /* tint of logo orange */
+  --color-accent-deep: #B85F1C;  /* shade of logo orange (text on light) */
+
+  /* Surfaces: shades & tints of the logo blue, plus white */
+  --color-navy: #0D1840;
+  --color-navy-2: #14226A;
+  --color-navy-3: #1C2E84;
+  --color-paper: #FFFFFF;
+  --color-mist: #F2F5FC;
+  --color-mist-2: #E3E9F7;
+
+  /* Text */
+  --color-ink: #0F1A42;
+  --color-steel: #56608A;
+  --color-steel-light: #A9B4DE;
+
+  /* Fonts */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-mono-label {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Blueprint grid backgrounds */
+  .bp-grid {
+    background-image:
+      linear-gradient(rgba(169, 180, 222, 0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169, 180, 222, 0.10) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bp-grid-light {
+    background-image:
+      linear-gradient(rgba(36, 63, 153, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(36, 63, 153, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Corner brackets, like a drawing crop mark */
+  .corner-marks {
+    position: relative;
+  }
+  .corner-marks::before,
+  .corner-marks::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-accent);
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .corner-marks::before {
+    top: 10px;
+    left: 10px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+    transform: translate(4px, 4px);
+  }
+  .corner-marks::after {
+    bottom: 10px;
+    right: 10px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+    transform: translate(-4px, -4px);
+  }
+  .corner-marks:hover::before,
+  .corner-marks:hover::after {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.65, 0.3, 1), transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
