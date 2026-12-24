@@ -95,6 +95,8 @@ export const TEAM = [
   { name: "Rudra Bahadur Basnet", role: "Admin Officer", image: "/team/rudra-bahadur-basnet.webp" },
   { name: "Sani Datta Maharjan", role: "Admin Officer", image: "/team/sani-datta-maharjan.webp" },
   { name: "Sanish Maharjan", role: "Accountant", image: "/team/sanish-maharjan.webp" },
+  { name: "Niroj Koirala", role: "Civil Engineer", image: "/team/niroj-koirala.webp" },
+  { name: "Suman Kumar Shrestha", role: "Civil Engineer", image: "/team/suman-kumar-shrestha.webp" },
 ];
 
 export const PROCESS = [
